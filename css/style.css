@@ -82,6 +82,7 @@ h1 {
 
 .section-title {
   column-span: all;
+  break-after: column;
   text-align: center;
   font-size: 1.8em;
   margin-bottom: 1em;
