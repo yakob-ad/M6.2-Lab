@@ -1,108 +1,71 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Fancy letterheaded paper</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+  </head>
+  <body>
+    <article>
+      <h1>Awesome<br>Company</h1>
 
-<head>
-  <meta charset="utf-8">
-  <title>Hello World!</title>
-  <meta name="description" content="">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="shortcut icon" href="img/favicon.ico">
-</head>
+      <!-- Body Content -->
+      <section class="body-content">
+        <h2 class="section-title">Lorem Ipsum</h2>
 
-<body>
-  <h1>HTML Rocks!</h1>
-  <p>
-    <button  onclick="helloWorld()">Prints Hello World to the Developer console</button>
-  </p>
-  <hr>
-  <form id="addForm">
-    <label for="num1">Number 1:</label>
-    <input type="number" id="num1" name="num1" required>
-    <br>
-    <label for="num2">Number 2:</label>
-    <input type="number" id="num2" name="num2" required>
-    <br>
-    <button type="submit">Add Numbers</button>
-  </form>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur efficitur...</p>
+        <p>More paragraphs that may overflow the left column into the right column...</p>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vulputate sit amet ligula id 
+          lacinia. Cras imperdiet iaculis nibh vitae placerat. Nullam at leo a augue porttitor vehicula 
+          a ac lacus. Sed cursus justo ut lectus tristique imperdiet. Suspendisse potenti. Sed nec leo 
+          diam. Sed vitae magna a nisi tristique pellentesque. In euismod, leo sit amet accumsan aliquam, 
+          lectus massa ultrices lacus, ut molestie ante enim quis nibh.
+        </p>
 
-  <label id="result">Result:</label>
+        <p>
+          Maecenas sed tempor ipsum. Nullam at blandit felis. Nunc fringilla, nunc non dapibus mattis, 
+          ipsum quam blandit nunc, et faucibus purus leo faucibus nunc. Integer neque nisl, hendrerit sed 
+          facilisis eu, fermentum at purus. Maecenas feugiat venenatis diam id mollis. Pellentesque congue 
+          erat nec sapien lacinia, a placerat est molestie. Vestibulum quam purus, placerat pulvinar lorem 
+          id, congue ornare tortor. Nulla at est non magna scelerisque ornare. Phasellus facilisis nulla 
+          molestie, scelerisque mi a, consequat risus. Nunc varius massa et fermentum suscipit. Sed pulvinar 
+          gravida felis. 
+        </p>
 
-  <hr>
 
-  <button id="jokeButton">Get a Random Joke</button>
-  <p id="joke"></p>
+        <form id="choiceForm">
+          <p>Choose one option:</p>
 
-  <hr>
-  <button id="jokeButtonTable">Get a  5 Random Jokes</button>
-  <table id="jokeTable"></table>
+          <label>
+            <input type="radio" name="choice" value="Option 1"> Option 1
+          </label><br>
 
-  <script type="module" script="js/main.js">
-    import {helloWorld, add, fetchRandomJoke, fetch5RandomJokes} from './js/main.js';
+          <label>
+            <input type="radio" name="choice" value="Option 2"> Option 2
+          </label><br>
 
-    // This shows how to assign a function to the window object
-    // so that it can be called from the browser console
-    window.helloWorld = helloWorld;
+          <label>
+            <input type="radio" name="choice" value="Option 3"> Option 3
+          </label><br><br>
 
-    // This shows how to add an event listener to a button in the HTML
-    // and call a function when the button is clicked
-    const form = document.getElementById('addForm');
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const num1 = parseFloat(document.getElementById('num1').value);
-      const num2 = parseFloat(document.getElementById('num2').value);
-      try{
-        const result = add(num1, num2);
-        document.getElementById('result').textContent = `Result: ${result}`;
-      }catch(e){
-        console.error(e);
-        document.getElementById('result').textContent = `Error: ${e.message}`;
-      }
+          <button type="button" onclick="showSelected()">Submit</button>
+        </form>
+      </section>
 
-    });
 
-    // this shows how to add an event listener to a button in the HTML
-    // that calls a function that fetches a random joke from an API
-    // and displays it on the page
-    const jokebtn = document.getElementById('jokeButton');
-    const jokeresult = document.getElementById('joke');
-    jokebtn.addEventListener('click', async () => {
-      try {
-        jokeresult.textContent = 'Loading...';
-        const joke = await fetchRandomJoke();
-        document.getElementById('joke').textContent = joke;
-      } catch (e) {
-        console.error(e);
-        document.getElementById('joke').textContent = `Error: ${e.message}`;
-      }
-    });
+      <address>
+        <p>The Awesome Company</p>
+        <p>102-112 Frail Bend Bridge<br>
+        The Dwindlings<br>
+        Little Hornet<br>
+        HX3 9ZQ<br>
+        UK</p>
+      </address>
+    </article>
 
-    // this shows how to add an event listener to a button in the HTML
-    // that calls a function that fetches 5 random jokes from an API
-    // and displays them in a table on the page
-    const jokeTableBtn = document.getElementById('jokeButtonTable');
-    const jokeTable = document.getElementById('jokeTable');
-    jokeTableBtn.addEventListener('click', async () => {
-      try {
-        jokeTable.textContent = 'Loading...';
-        const joke = await fetch5RandomJokes();
-        jokeTable.innerHTML = `
-              <thead>
-              <tr>
-                <th>Joke</th>
-              </tr>
-              </thead>
-              <tbody>
-              ${joke.map(j => `<tr><td>${j}</td></tr>`).join('')}
-              </tbody>
-            `;
-      } catch (e) {
-        console.error(e);
-        document.getElementById('joke').textContent = `Error: ${e.message}`;
-      }
-    });
-  </script>
-
-</body>
-
+    <script src="js/main.js"></script>
+  </body>
 </html>
